@@ -1,97 +1,165 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🔍 LensAI
 
-# Getting Started
+> A production-grade AI-powered camera app built with React Native — scan anything, understand everything.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+![React Native](https://img.shields.io/badge/React_Native-CLI-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Claude AI](https://img.shields.io/badge/Claude_Vision_API-D97706?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📱 Overview
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+**LensAI** is a smart camera scanner app that lets users point their phone at anything — receipts, objects, text, plants — and get instant AI-powered analysis. Built as a portfolio project to demonstrate production-level React Native development across native APIs, complex animations, offline-first architecture, and AI integration.
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## ✨ Features
+
+- 🔐 **Biometric Authentication** — Face ID / Fingerprint login via Firebase Auth
+- 📷 **Smart Camera Scanner** — Real-time camera feed with animated laser sweep overlay
+- 🤖 **AI-Powered Analysis** — Frame capture sent to Claude Vision API for instant insights
+- 🎞️ **Animated Results** — Smooth card reveal animations powered by Reanimated 2
+- 💾 **Offline-First History** — All scans saved locally with WatermelonDB + synced via Redux
+- 🌙 **Dark / Light Mode** — Animated theme toggle with system preference support
+- 📤 **Native Share Sheet** — Share scan results via the native iOS/Android share dialog
+- 📳 **Haptic Feedback** — Tactile response on scan success and key interactions
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | React Native CLI |
+| Navigation | React Navigation v6 (Stack + Bottom Tabs) |
+| State Management | Redux Toolkit + RTK Query |
+| Camera | react-native-vision-camera |
+| Animations | Reanimated 2 + React Native Skia |
+| Local Database | WatermelonDB |
+| Authentication | Firebase Auth + react-native-biometrics |
+| AI API | Claude Vision API (Anthropic) |
+| Styling | StyleSheet + custom theme system |
+
+---
+
+## 📂 Project Structure
+
+```
+LensAI/
+├── src/
+│   ├── api/              # RTK Query API slices (AI, auth endpoints)
+│   ├── components/       # Reusable UI components
+│   │   ├── camera/       # CameraOverlay, ScanFrame, LaserSweep
+│   │   ├── common/       # Button, Card, SkeletonLoader, Badge
+│   │   └── results/      # ResultCard, AnalysisView
+│   ├── db/               # WatermelonDB models and schema
+│   ├── navigation/       # Stack, Tab, and Auth navigators
+│   ├── screens/          # CameraScreen, ResultsScreen, HistoryScreen, SettingsScreen
+│   ├── store/            # Redux store, slices, selectors
+│   ├── theme/            # Colors, typography, spacing (dark + light)
+│   ├── hooks/            # useCamera, useBiometrics, useHaptics, useTheme
+│   └── utils/            # API helpers, image processing, formatters
+├── android/
+├── ios/
+├── .env.example
+└── README.md
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🚀 Getting Started
 
-### Android
+### Prerequisites
 
-```sh
-# Using npm
-npm run android
+- Node.js >= 18
+- React Native CLI
+- Xcode (for iOS) / Android Studio (for Android)
+- A Firebase project
+- An Anthropic API key
 
-# OR using Yarn
-yarn android
+### Installation
+
+```bash
+# Clone the repo
+git clone https://github.com/yourusername/lensai.git
+cd lensai
+
+# Install dependencies
+npm install
+
+# Install iOS pods
+cd ios && pod install && cd ..
 ```
 
-### iOS
+### Environment Setup
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+cp .env.example .env
 ```
 
-Then, and every time you update your native dependencies, run:
+Fill in your `.env`:
 
-```sh
-bundle exec pod install
+```env
+ANTHROPIC_API_KEY=your_claude_api_key
+FIREBASE_API_KEY=your_firebase_api_key
+FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+FIREBASE_PROJECT_ID=your_project_id
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Run the App
 
-```sh
-# Using npm
-npm run ios
+```bash
+# iOS
+npx react-native run-ios
 
-# OR using Yarn
-yarn ios
+# Android
+npx react-native run-android
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📸 Screenshots
 
-## Step 3: Modify your app
+> *(Add screenshots here after building the app)*
 
-Now that you have successfully run the app, let's make changes!
+| Camera Screen | Results Screen | History Screen | Settings |
+|---|---|---|---|
+| `screenshot1.png` | `screenshot2.png` | `screenshot3.png` | `screenshot4.png` |
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+---
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 🧠 Key Technical Decisions
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+**WatermelonDB over AsyncStorage** — Chosen for its lazy-loading architecture and SQLite performance on large scan histories. Scales to thousands of records without blocking the JS thread.
 
-## Congratulations! :tada:
+**RTK Query over plain Axios** — Provides automatic caching, background refetching, and loading/error states out of the box, reducing boilerplate significantly.
 
-You've successfully run and modified your React Native App. :partying_face:
+**Vision Camera over Camera2 / AVFoundation direct calls** — Offers a unified JS API with frame processor plugins, enabling real-time frame analysis without bridging native code manually.
 
-### Now what?
+**Reanimated 2 + Skia** — All animations run on the UI thread, keeping the scanner overlay at a consistent 60fps even during heavy AI API calls on the JS thread.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+---
 
-# Troubleshooting
+## 🔮 Roadmap
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- [ ] Multi-mode scanning (receipt, plant, text, barcode)
+- [ ] Cloud sync for scan history
+- [ ] Batch scanning mode
+- [ ] Export history as PDF
+- [ ] Android widget for quick-scan shortcut
 
-# Learn More
+---
 
-To learn more about React Native, take a look at the following resources:
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+
+## 📄 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
+> *Built to demonstrate production-level React Native development. Every architectural decision was made with scalability, performance, and maintainability in mind.*

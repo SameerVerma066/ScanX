@@ -34,6 +34,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>ScanX needs camera access to scan receipts, objects, and text for AI analysis.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>ScanX uses Face ID to protect saved sign-in credentials on this device.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>UILaunchStoryboardName</key>

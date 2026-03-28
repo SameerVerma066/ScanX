@@ -1,3 +1,5 @@
+apply from: file("${rootProject.projectDir}/../node_modules/react-native-config/android/dotenv.gradle")
+
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
@@ -117,3 +119,5 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+apply plugin: "com.google.gms.google-services"
